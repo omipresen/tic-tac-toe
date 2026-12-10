@@ -1,124 +1,173 @@
-# Tic-Tac-Toe Web App
+# Tic-Tac-Toe AI — Reinforcement Learning (Tabular Q-Learning Self-Play)
 
-A small interactive browser-based Tic-Tac-Toe game for two players. Players enter their names, take turns placing X and O markers, and the app checks for wins, ties, board clears, new rounds, and full new games.
-
-There is no backend, build step, or external framework here – the whole app is plain HTML, CSS, and JavaScript. The interface uses native `<dialog>` elements for player setup and end-of-round messages, with a compact CSS Grid layout that keeps the board centered and easy to read.
-
-This was built as a learning / portfolio piece through **The Odin Project**, with my own styling and JavaScript structure. If you are reading through the code, the main focus is separation of concerns: the board stores state, the game controller owns the rules, and the UI controller handles DOM rendering and user events.
+Proyek implementasi **Reinforcement Learning (Tabular Q-Learning)** menggunakan game web **Tic-Tac-Toe 3×3** sebagai arena latihan. AI dilatih secara mandiri melalui **Self-Play** (`200.000` episode) **tanpa menulis satu pun aturan strategi manual** (*hardcoded rules*), lalu Q-Table hasil latihannya diintegrasikan langsung ke antarmuka web agar dapat dimainkan dan dibandingkan dengan versi **belum dilatih (Random, 0 episode)**.
 
 <p align="center">
-  <img src="assets/name-dialog.png" alt="Name entry dialog for the Tic-Tac-Toe app" height="300">
-  <img src="assets/game-board.png" alt="Tic-Tac-Toe game board with player cards and controls" height="300">
+  <img src="docs/charts/01_state_and_selfplay_flow.png" alt="Pemetaan State dan Siklus Self-Play Q-Learning" width="880">
 </p>
 
-#### Key engineering concepts used in this project
+---
 
-- Factory functions for `gameBoard` and `player` objects
-- Closure-based private state for the board array, player data, and active game flow
-- IIFE modules for `gameController` and `uiController`
-- Clear controller boundary: the UI talks to the game controller instead of mutating the board directly
-- Event-driven UI with board click handling, form submission, and action buttons
-- Native `<dialog>` elements for player setup and round result messages
-- CSS custom properties and CSS Grid for a consistent, responsive interface
+## Fitur Utama
 
-## Getting Started
+### 1. Game Web Interaktif (`index.html`)
+- **Mode `vs Q-Learning AI` (Before vs After Training):**
+  - **Before Training (`Random • 0 ep`):** Q-Table kosong (`0 states`, seluruh `Q = 0.00`), AI melangkah acak murni — cocok untuk demo pembanding sebelum dilatih.
+  - **After Training (`Q-Learning • 200k ep`):** Menggunakan Q-Table hasil self-play (`4.520 states`, `0.0%` kekalahan secara matematis).
+- **Pilih Sisi Bermain:** Main sebagai **X (jalan duluan)** melawan AI O, atau **O (jalan kedua)** di mana AI X mengambil langkah pembuka otomatis.
+- **Mode `2 Players`:** Tetap mendukung permainan 2 pemain bergantian di satu layar.
+- **Inspeksi Q-Table Langsung (`Show Q / Hide Q`):** Menampilkan nilai `Q(s, a)` langsung pada setiap kotak kosong di papan (kotak dengan nilai Q tertinggi di-highlight) disertai **Q-Learning Log** keputusan terakhir AI.
+- **Zero-Setup di Browser:** Jalan langsung dengan klik dua kali `index.html` (via `js/q-table-data.js`) maupun lewat local server / GitHub Pages (via `fetch('./rl/q_table.json')`).
 
-### **Try it online**
+### 2. Pipeline Training & Evaluasi Python (`rl/`)
+- **Pure Python Standard Library** untuk training & evaluasi (`train.py`, `evaluate.py`, `compare_before_after.py`, `play_cli.py`).
+- **Custom Reward Fleksibel** lewat konfigurasi `rl/config.py` atau argumen CLI.
+- **Evaluasi Independen + Uji Menyeluruh (*Exhaustive DFS*):** Menguji Q-Table terhadap Random Bot, Heuristic 1-Step, Optimal Minimax, serta seluruh cabang legal pohon permainan.
+- **Dokumentasi Komputasi Lengkap:** Tersedia dokumen Word siap pakai di [`docs/Dokumentasi_Komputasi_QLearning_TicTacToe.docx`](docs/Dokumentasi_Komputasi_QLearning_TicTacToe.docx) dan laporan Markdown di [`rl/comparison_before_after.md`](rl/comparison_before_after.md).
 
-**Live app:** [https://soikat27.github.io/tic-tac-toe-web](https://soikat27.github.io/tic-tac-toe-web) - opens in the browser, nothing to install.
+---
 
-### **Run it locally** (if you are cloning or tweaking the code)
+## Metode Q-Learning & Custom Reward
 
-You do not need Node, npm, a bundler, Python, or a local server right now - just a browser and a copy of the files.
+Setiap langkah agen memperbarui Q-Table menggunakan persamaan Q-Learning:
 
-#### **Prerequisites**
-
-- A **modern browser** (recent Chrome, Firefox, Safari, or Edge)
-- **Git** (only if you clone the repo; otherwise you can use GitHub's **Code -> Download ZIP**)
-
-#### Check that Git is installed (only if you clone)
-
-```bash
-git --version
+```text
+Q(s, a) <- Q(s, a) + alpha * [ reward + gamma * max_{a'} Q(s', a') - Q(s, a) ]
 ```
 
-#### **Installing**
+### Skema Custom Reward Aktif (`balanced`)
 
-##### 1. Clone this repository and open the project directory
+| Kondisi / Kejadian | Nilai Reward | Efek ke Perilaku AI |
+| :--- | :---: | :--- |
+| **Menang (`win`)** | `+10.0` | Memperkuat rangkaian langkah yang berujung kemenangan. |
+| **Kalah (`loss`)** | `-10.0` | Menghukum kelalaian yang membuka kekalahan — AI **otomatis belajar nge-blok** tanpa di-hardcode. |
+| **Seri (`tie`)** | `+2.0` | Mendorong permainan solid (seri jauh lebih baik daripada kalah). |
+| **Langkah biasa (`step`)** | `-0.1` | *Step penalty* kecil agar AI memilih jalur kemenangan tercepat. |
 
-```bash
-git clone https://github.com/soikat27/tic-tac-toe-web.git
+**Hyperparameter default:** `episodes = 200.000`, `alpha = 0.30 -> 0.05`, `gamma = 0.90`, `epsilon = 1.00 -> 0.05`, dengan campuran *symmetric* & *asymmetric self-play* agar state di luar jalur utama ikut terlatih 100%.
+
+---
+
+## Hasil Training & Evaluasi
+
+### 1. Progres Konvergensi per Checkpoint
+
+Total state non-terminal teoritis di Tic-Tac-Toe: **X = 2.423**, **O = 2.097** (Total **4.520** state).
+
+| Episode | Epsilon | State Dipelajari (X / O) | X vs Random (W/D/L %) | O vs Random (W/D/L %) | Loss vs Minimax (X / O) |
+| ---: | :---: | :---: | :---: | :---: | :---: |
+| 10 | 1.00 | 29 / 27 | 58.2 / 11.8 / 30.0 | 28.0 / 13.8 / 58.2 | 72.0% / 97.0% |
+| 100 | 1.00 | 264 / 227 | 50.5 / 11.8 / 37.8 | 28.0 / 14.8 / 57.2 | 70.0% / 97.0% |
+| 1.000 | 0.99 | 1.407 / 1.232 | 82.2 / 5.0 / 12.8 | 36.5 / 17.0 / 46.5 | 79.0% / 95.0% |
+| 10.000 | 0.94 | 2.386 / 2.089 | 98.5 / 1.5 / 0.0 | 83.2 / 8.0 / 8.8 | 0.0% / 85.0% |
+| 50.000 | 0.72 | **2.423 / 2.097 (100%)** | 98.8 / 1.2 / 0.0 | 94.2 / 5.0 / 0.8 | 0.0% / 7.0% |
+| 100.000 | 0.44 | **2.423 / 2.097 (100%)** | 99.2 / 0.8 / 0.0 | 92.2 / 7.8 / 0.0 | **0.0% / 0.0%** |
+| 200.000 | 0.05 | **2.423 / 2.097 (100%)** | 98.5 / 1.5 / 0.0 | 91.8 / 8.2 / 0.0 | **0.0% / 0.0%** |
+
+<p align="center">
+  <img src="docs/charts/02_training_progress.png" alt="Grafik Progres Training Q-Learning" width="860">
+</p>
+
+### 2. Perbandingan Sebelum Dilatih (0 ep) vs Sesudah Dilatih (200k ep)
+
+| Agen & Lawan Uji | Sebelum Dilatih (W / D / L) | Sesudah Dilatih (W / D / L) |
+| :--- | :---: | :---: |
+| **Agen X** vs Random (1.000 game) | 63.7% / 11.4% / 24.9% | **98.6% / 1.4% / 0.0%** |
+| **Agen X** vs Heuristic 1-Step (500 game) | 5.4% / 26.0% / 68.6% | **90.6% / 9.4% / 0.0%** |
+| **Agen X** vs Optimal Minimax (200 game) | 0.0% / 22.0% / 78.0% | **0.0% / 100.0% / 0.0%** |
+| **Agen O** vs Random (1.000 game) | 27.8% / 13.5% / 58.7% | **92.0% / 8.0% / 0.0%** |
+| **Agen O** vs Heuristic 1-Step (500 game) | 1.4% / 10.0% / 88.6% | **7.4% / 92.6% / 0.0%** |
+| **Agen O** vs Optimal Minimax (200 game) | 0.0% / 3.5% / 96.5% | **0.0% / 100.0% / 0.0%** |
+| **Head-to-Head:** Trained X vs Untrained O (1.000 game) | Untrained O menang `0.0%` | **Trained X menang `98.8%` (Seri `1.2%`)** |
+| **Head-to-Head:** Untrained X vs Trained O (1.000 game) | Untrained X menang `0.0%` | **Trained O menang `92.4%` (Seri `7.6%`)** |
+
+- **Uji Menyeluruh Semua Jalur Permainan (*Exhaustive DFS*):**
+  - **Agen X:** `89` Menang | `4` Seri | **`0` Kalah**
+  - **Agen O:** `400` Menang | `79` Seri | **`0` Kalah**
+
+<p align="center">
+  <img src="docs/charts/03_before_vs_after_loss.png" alt="Perbandingan Loss Rate Sebelum vs Sesudah Dilatih" width="820">
+</p>
+
+<p align="center">
+  <img src="docs/charts/04_qvalue_board_heatmaps.png" alt="Visualisasi Q-Table pada Skenario Kunci" width="860">
+</p>
+
+---
+
+## Struktur Proyek
+
+```text
+tic-tac-toe-web/
+├── index.html                           # Halaman utama web game (vs AI Before/After & 2P)
+├── css/
+│   ├── normalize.css                    # Reset CSS dasar
+│   └── style.css                        # Styling board, dialog mode, dan badge Q-Value
+├── js/
+│   ├── q-table-data.js                  # Bundle Q-Table untuk browser (mendukung file://)
+│   ├── ai-player.js                     # Modul inferensi murni Q-Table & Random AI (0 ep)
+│   └── tic-tac-toe.js                   # GameController & UIController (board, skor, Show Q)
+├── rl/
+│   ├── config.py                        # Konfigurasi Custom Reward & Hyperparameter
+│   ├── env.py                           # Environment Tic-Tac-Toe 3x3
+│   ├── q_agent.py                       # Implementasi Tabular Q-Learning
+│   ├── evaluate.py                      # Evaluator (Random, Heuristic, Minimax, Exhaustive)
+│   ├── train.py                         # Skrip training self-play & ekspor JSON/JS
+│   ├── compare_before_after.py          # Benchmark otomatis Sebelum vs Sesudah Dilatih
+│   ├── play_cli.py                      # Uji tanding AI langsung di terminal
+│   ├── generate_word_doc.py             # Generator dokumen Word (.docx) & grafik
+│   ├── q_table.json                     # Q-Table final (4.520 state)
+│   ├── training_report.json             # Log checkpoint & evaluasi training
+│   ├── comparison_before_after.md       # Laporan perbandingan dalam Markdown
+│   └── comparison_before_after.json     # Data mentah perbandingan
+└── docs/
+    ├── Dokumentasi_Komputasi_QLearning_TicTacToe.docx  # Dokumentasi lengkap format Word
+    └── charts/                                         # 4 grafik & diagram resolusi tinggi
 ```
 
-```bash
-cd tic-tac-toe-web
+---
+
+## Cara Menjalankan
+
+### 1. Bermain di Web Browser
+- **Langsung tanpa server:** klik dua kali file `index.html` di File Explorer.
+- **Atau lewat local server:**
+  ```powershell
+  python -m http.server 8000
+  ```
+  Lalu buka `http://localhost:8000` di browser (tekan `Ctrl + C` di terminal saat selesai).
+
+### 2. Melatih Ulang AI / Eksperimen Custom Reward
+Training hanya memerlukan Python standar (tanpa library tambahan) dan otomatis memperbarui `rl/q_table.json` serta `js/q-table-data.js`:
+
+```powershell
+# Latih dengan preset default (Balanced: +10 / -10 / +2 / -0.1)
+python rl/train.py
+
+# Coba preset lain (sparse / aggressive)
+python rl/train.py --preset aggressive
+
+# Custom angka reward sendiri
+python rl/train.py --win 10 --loss -10 --tie 0 --step -0.05 --episodes 200000
 ```
 
-There is no `npm install` or compile step - just static HTML, CSS, and JavaScript.
+### 3. Uji Tanding di Terminal & Benchmark Pembanding
+```powershell
+# Main lawan AI Sebelum Dilatih (0 ep) atau Sesudah Dilatih (200k ep) di terminal
+python rl/play_cli.py
 
-#### **Running locally**
+# Jalankan ulang benchmark pembanding Sebelum vs Sesudah Dilatih
+python rl/compare_before_after.py
+```
 
-Open `index.html` in your browser by double-clicking it or dragging it into a browser window.
+### 4. Regenerasi Dokumen Word (`.docx`)
+*(Membutuhkan `python-docx` dan `matplotlib`: `pip install python-docx matplotlib`)*
+```powershell
+python rl/generate_word_doc.py
+```
 
-## Using the app
+---
 
-The same behavior applies on the [live demo](https://soikat27.github.io/tic-tac-toe-web/) and when you run the files locally.
-
-### Features
-
-- **Player setup** - enter names for Player 1 and Player 2 before the game starts
-- **Turn-based play** - players alternate between X and O markers
-- **Win detection** - the game checks all rows, columns, and diagonals
-- **Tie detection** - the app recognizes a full board with no winner
-- **Clear Board** - reset the current board while keeping the same players
-- **New Round** - start another round after a win or tie
-- **New Game** - reset the board and enter new player names
-
-### Usage
-
-- Enter both player names in the opening dialog and click **Start Game**
-- Click an empty board square to place the current player's marker
-- Line up three matching markers horizontally, vertically, or diagonally to win
-- Use **Clear Board** to reset the board during a game
-- Use **New Game** to restart with new player names
-- After a completed round, click **New Round** to play again with the same players
-
-### Upcoming features
-
-- Add a score tracker across rounds
-- Highlight the winning row, column, or diagonal
-- Improve keyboard accessibility for board cells
-- Add optional local persistence for player names or match history
-
-## Deployment
-
-This project is static files only. It is designed to be served with **GitHub Pages** at [https://soikat27.github.io/tic-tac-toe-web](https://soikat27.github.io/tic-tac-toe-web) using the repo root, with no build step required.
-
-The same files could also be hosted on Netlify, Cloudflare Pages, Vercel, or any other static hosting service.
-
-## Built with
-
-- Plain **HTML**, **CSS**, and **JavaScript**
-- **Factory functions** for board and player creation
-- **IIFE modules** for game and UI controllers
-- **CSS Grid** for the board and layout
-- **CSS custom properties** for theme colors
-- Native **`<dialog>`** elements for modal flows
-
-## Contributing
-
-Contributions are welcome and appreciated. Feel free to open an issue or send a PR if you want to improve accessibility, add score tracking, polish the UI, or suggest a cleaner approach.
-
-## Author
-
-- **Soikat Saha** - design and implementation
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- Shoutout to **The Odin Project** community and curriculum for the project guidance.
-- Thanks to **MDN Web Docs** for clear references on DOM APIs, forms, and native dialogs.
-- The plain HTML, CSS, and JavaScript approach is intentional - it keeps the project lightweight and makes the application structure easy to inspect.
+## Kredit & Lisensi
+- Antarmuka dasar papan Tic-Tac-Toe diadaptasi dari proyek statis [soikat27/tic-tac-toe-web](https://github.com/soikat27/tic-tac-toe-web), kemudian dikembangkan dengan modul Reinforcement Learning (Tabular Q-Learning Self-Play), mode pembanding Before/After Training, visualisasi Q-Table di papan, serta dokumentasi komputasi.
+- Berlisensi [MIT License](LICENSE).
