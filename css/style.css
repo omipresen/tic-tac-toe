@@ -10,6 +10,9 @@
     --text-muted: #c1bcde;
     --text-color-p1: #13facd;
     --text-color-p2: #ffd568;
+    --q-positive: #53f5be;
+    --q-negative: #ff7b93;
+    --q-neutral: #c1bcde;
 }
 
 
@@ -18,7 +21,8 @@
  */
 body {
     margin: 0;
-    height: 100vh;
+    min-height: 100vh;
+    padding: 1.25rem 0;
     display: grid;
     place-items: center;
     font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -27,10 +31,14 @@ body {
 }
 
 .main {
-    width: min(92vw, 26.5rem);
+    width: min(92vw, 27rem);
     display: grid;
     justify-items: center;
-    gap: 0.95rem;
+    gap: 0.85rem;
+}
+
+.is-hidden {
+    display: none !important;
 }
 
 /* Header
@@ -38,10 +46,11 @@ body {
  */
 .header {
     text-align: center;
-    margin-bottom: 1rem;
+    margin-bottom: 0.25rem;
 }
 
 h1 {
+    margin: 0;
     font-size: 2rem;
     font-weight: 700;
     letter-spacing: 0.2rem;
@@ -51,76 +60,8 @@ h1 {
 
 .subtitle {
     margin: 0.28rem 0 0;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     color: var(--text-muted);
-}
-
-/* Game board */
-.board-wrap {
-    width: 100%;
-    border: 1px solid var(--border-color-soft);
-    border-radius: 0.85rem;
-    padding: 0.85rem;
-    background: rgba(22, 15, 64, 0.55);
-}
-
-/* Action buttons: Clear Board / New Game */
-.game-actions {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.65rem;
-    margin: 0.7rem 0 1rem;
-}
-
-.action-btn {
-    border: 1px solid var(--border-color-soft);
-    border-radius: 0.55rem;
-    padding: 0.7rem 0.85rem;
-    background: rgba(22, 15, 64, 0.85);
-    color: var(--text-main);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    cursor: pointer;
-}
-
-.action-btn:hover {
-    background: rgba(22, 15, 64, 1);
-}
-
-.clear-btn:hover {
-    border-color: var(--text-color-p2);
-}
-
-.new-game-btn:hover {
-    border-color: var(--text-color-p1);
-}
-
-.board {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    gap: 0.55rem;
-}
-
-.cell {
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--border-color);
-    border-radius: 0.3rem;
-    background: rgba(18, 11, 61, 0.35);
-    font-size: 3rem;
-    font-weight: 700;
-    user-select: none;
-}
-
-.cell:hover {
-    cursor: pointer;
-    transform: scale(0.99);
 }
 
 /* Player cards */
@@ -128,22 +69,55 @@ h1 {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.8rem;
+    gap: 0.75rem;
 }
 
 .player-card {
+    border: 1px solid rgba(111, 102, 170, 0.35);
     border-radius: 0.7rem;
-    padding: 0.72rem 0.6rem;
-    background: rgba(21, 14, 60, 0.55);
+    padding: 0.68rem 0.65rem;
+    background: rgba(21, 14, 60, 0.58);
     text-align: center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.player-card.active-turn.p1 {
+    border-color: var(--text-color-p1);
+    box-shadow: 0 0 14px rgba(19, 250, 205, 0.2);
+    background: rgba(19, 250, 205, 0.08);
+}
+
+.player-card.active-turn.p2 {
+    border-color: var(--text-color-p2);
+    box-shadow: 0 0 14px rgba(255, 213, 104, 0.2);
+    background: rgba(255, 213, 104, 0.08);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-bottom: 0.42rem;
 }
 
 .player-card h3 {
-    margin: 0 0 0.45rem;
-    font-size: 0.84rem;
+    margin: 0;
+    font-size: 0.82rem;
     font-weight: 650;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+}
+
+.role-badge {
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.14rem 0.42rem;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    opacity: 0.9;
 }
 
 .p1 {
@@ -157,23 +131,22 @@ h1 {
 .player-meta {
     display: grid;
     justify-items: center;
-    gap: 0.28rem;
+    gap: 0.22rem;
 }
 
 .player-meta p {
     margin: 0;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 500;
     color: var(--text-main);
 }
 
 .player-meta .label {
-    color: var(--text-main);
+    color: var(--text-muted);
 }
 
 .player-meta .value {
     font-weight: 600;
-    text-transform: capitalize;
 }
 
 .p1 .player-meta .value {
@@ -184,15 +157,221 @@ h1 {
     color: var(--text-color-p2);
 }
 
+/* Status bar */
+.status-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid rgba(111, 102, 170, 0.4);
+    border-radius: 0.6rem;
+    background: rgba(22, 15, 64, 0.6);
+    font-size: 0.8rem;
+}
+
+.turn-status {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.turn-status.p1-turn {
+    color: var(--text-color-p1);
+}
+
+.turn-status.p2-turn {
+    color: var(--text-color-p2);
+}
+
+.tie-counter {
+    color: var(--text-muted);
+    font-size: 0.76rem;
+}
+
+.tie-counter strong {
+    color: var(--text-main);
+}
+
+/* Action buttons: Clear Board / Show Q / New Game */
+.game-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.55rem;
+}
+
+.action-btn {
+    border: 1px solid var(--border-color-soft);
+    border-radius: 0.55rem;
+    padding: 0.65rem 0.55rem;
+    background: rgba(22, 15, 64, 0.85);
+    color: var(--text-main);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.action-btn:hover {
+    background: rgba(28, 20, 82, 1);
+}
+
+.clear-btn:hover {
+    border-color: var(--text-color-p2);
+}
+
+.new-game-btn:hover {
+    border-color: var(--text-color-p1);
+}
+
+.q-toggle-btn:hover {
+    border-color: var(--q-positive);
+}
+
+.q-toggle-btn.is-active {
+    border-color: var(--q-positive);
+    color: var(--q-positive);
+    background: rgba(19, 250, 205, 0.12);
+}
+
+/* Game board */
+.board-wrap {
+    width: 100%;
+    border: 1px solid var(--border-color-soft);
+    border-radius: 0.85rem;
+    padding: 0.85rem;
+    background: rgba(22, 15, 64, 0.55);
+}
+
+.board {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 0.55rem;
+}
+
+.board.is-locked .cell {
+    cursor: wait;
+}
+
+.cell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 0.35rem;
+    background: rgba(18, 11, 61, 0.38);
+    font-size: 3rem;
+    font-weight: 700;
+    user-select: none;
+    transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cell:hover {
+    cursor: pointer;
+    transform: scale(0.99);
+    border-color: var(--border-color-soft);
+}
+
+.cell.filled:hover {
+    cursor: default;
+    transform: none;
+}
+
+.cell.win-cell.p1 {
+    border-color: var(--text-color-p1);
+    background: rgba(19, 250, 205, 0.16);
+    box-shadow: inset 0 0 18px rgba(19, 250, 205, 0.25);
+}
+
+.cell.win-cell.p2 {
+    border-color: var(--text-color-p2);
+    background: rgba(255, 213, 104, 0.16);
+    box-shadow: inset 0 0 18px rgba(255, 213, 104, 0.25);
+}
+
+.cell.best-q {
+    border-color: rgba(83, 245, 190, 0.75);
+    background: rgba(19, 250, 205, 0.08);
+}
+
+.q-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.2rem 0.42rem;
+    border-radius: 0.35rem;
+    background: rgba(12, 7, 44, 0.78);
+    border: 1px solid rgba(111, 102, 170, 0.45);
+    color: var(--q-neutral);
+    pointer-events: none;
+}
+
+.q-badge.q-pos {
+    color: var(--q-positive);
+    border-color: rgba(83, 245, 190, 0.45);
+}
+
+.q-badge.q-neg {
+    color: var(--q-negative);
+    border-color: rgba(255, 123, 147, 0.45);
+}
+
+.cell.best-q .q-badge {
+    border-color: var(--q-positive);
+    box-shadow: 0 0 10px rgba(83, 245, 190, 0.2);
+}
+
+/* Q-Learning Insight Footer */
+.ai-insight {
+    width: 100%;
+    border: 1px solid rgba(111, 102, 170, 0.42);
+    border-radius: 0.65rem;
+    padding: 0.62rem 0.85rem;
+    background: rgba(22, 15, 64, 0.55);
+}
+
+.insight-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.28rem;
+}
+
+.insight-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-color-p1);
+}
+
+.insight-meta {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+}
+
+.insight-text {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--text-main);
+}
+
 /* Dialogs */
 #name, #game-end-msg {
-    width: min(90vw, 26rem);
+    width: min(92vw, 26.5rem);
     border: 1px solid var(--border-color-soft);
     border-radius: 1rem;
-    padding: 2.7rem 2.35rem 2.2rem;
+    padding: 2.2rem 2rem 1.9rem;
     background: linear-gradient(180deg, rgba(23, 16, 71, 0.98), rgba(18, 11, 61, 0.98));
     color: var(--text-main);
-    box-shadow: 0 16px 48px rgba(5, 3, 18, 0.6);
+    box-shadow: 0 16px 48px rgba(5, 3, 18, 0.65);
 }
 
 #name::backdrop, #game-end-msg::backdrop {
@@ -204,7 +383,7 @@ h1 {
     margin: 0;
     text-align: center;
     color: var(--text-main);
-    font-size: 1.55rem;
+    font-size: 1.5rem;
     text-transform: uppercase;
 }
 
@@ -217,40 +396,129 @@ h1 {
 }
 
 #game-end-msg h2 {
-    font-size: 1.15rem;
-    font-weight: 600;
+    font-size: 1.2rem;
+    font-weight: 650;
     line-height: 1.4;
     letter-spacing: 0.02em;
     text-transform: none;
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.45rem;
 }
 
-#name p {
-    margin: 0.9rem 0 1.95rem;
+.end-subtext {
+    margin: 0 0 1rem;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+}
+
+.dialog-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+}
+
+#name > p {
+    margin: 0.65rem 0 1.35rem;
     text-align: center;
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
 }
 
 #name form {
     display: grid;
-    gap: 1.55rem;
+    gap: 1.15rem;
 }
 
-#name form > div {
+.setup-section {
     display: grid;
+    gap: 1rem;
+}
+
+.setup-section > div {
+    display: grid;
+    gap: 0.45rem;
+}
+
+/* Mode & Side Selector Pills */
+.mode-switch,
+.side-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 0.55rem;
 }
 
-#name label {
+.mode-option,
+.side-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.mode-option input,
+.side-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mode-option span,
+.side-option span {
+    display: grid;
+    place-items: center;
+    padding: 0.72rem 0.55rem;
+    border-radius: 0.55rem;
+    border: 1px solid var(--border-color);
+    background: rgba(17, 12, 52, 0.78);
+    color: var(--text-muted);
     font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.mode-option input:checked + span {
+    border-color: var(--text-color-p1);
+    color: var(--text-color-p1);
+    background: rgba(19, 250, 205, 0.1);
+}
+
+.side-option.p1-opt input:checked + span {
+    border-color: var(--text-color-p1);
+    color: var(--text-color-p1);
+    background: rgba(19, 250, 205, 0.1);
+}
+
+.side-option.p2-opt input:checked + span {
+    border-color: var(--text-color-p2);
+    color: var(--text-color-p2);
+    background: rgba(255, 213, 104, 0.1);
+}
+
+.side-option.stage-untrained input:checked + span {
+    border-color: var(--q-negative);
+    color: var(--q-negative);
+    background: rgba(255, 123, 147, 0.1);
+}
+
+.side-option.stage-trained input:checked + span {
+    border-color: var(--q-positive);
+    color: var(--q-positive);
+    background: rgba(83, 245, 190, 0.1);
+}
+
+.ai-status-note.is-untrained {
+    background: rgba(255, 123, 147, 0.08);
+    border-color: rgba(255, 123, 147, 0.35);
+    color: #ffb0be;
+}
+
+#name label:not(.mode-option):not(.side-option) {
+    font-size: 0.76rem;
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--text-main);
     justify-self: start;
     text-align: left;
-    opacity: 0.72;
+    opacity: 0.78;
 }
 
 #name .name-p1 label {
@@ -261,35 +529,52 @@ h1 {
     color: var(--text-color-p2);
 }
 
-#name input {
+#name input[type="text"] {
     width: 100%;
     border: 1px solid var(--border-color);
     border-radius: 0.55rem;
-    padding: 0.95rem 0.95rem;
+    padding: 0.82rem 0.9rem;
     background: rgba(17, 12, 52, 0.85);
     color: var(--text-main);
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     outline: none;
 }
 
-#name input::placeholder {
+#name input[type="text"]::placeholder {
     color: var(--text-muted);
     opacity: 0.6;
 }
 
-#name input:focus {
+#name input[type="text"]:focus {
     border-color: var(--border-color-soft);
     box-shadow: 0 0 0 3px rgba(111, 102, 170, 0.2);
 }
 
+.ai-status-note {
+    margin: 0;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.5rem;
+    background: rgba(19, 250, 205, 0.07);
+    border: 1px solid rgba(19, 250, 205, 0.25);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.ai-status-note.is-error {
+    background: rgba(255, 123, 147, 0.1);
+    border-color: rgba(255, 123, 147, 0.45);
+    color: var(--q-negative);
+}
+
 #name button, #game-end-msg button {
-    margin-top: 0.95rem;
+    margin-top: 0.4rem;
     border: 1px solid var(--border-color-soft);
     border-radius: 0.55rem;
-    padding: 1rem 1.05rem;
-    background: rgba(22, 15, 64, 0.9);
+    padding: 0.9rem 0.95rem;
+    background: rgba(22, 15, 64, 0.92);
     color: var(--text-main);
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -298,7 +583,7 @@ h1 {
 
 #name button:hover, #game-end-msg button:hover {
     border-color: var(--text-color-p1);
-    background: rgba(22, 15, 64, 1);
+    background: rgba(28, 20, 82, 1);
     color: #f3f6ff;
 }
 

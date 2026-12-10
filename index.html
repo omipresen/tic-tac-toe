@@ -3,64 +3,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tic Tac Toe</title>
+    <title>Tic Tac Toe — Q-Learning AI</title>
     <link rel="stylesheet" href="./css/normalize.css">
     <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/q-table-data.js" defer></script>
+    <script src="./js/ai-player.js" defer></script>
     <script src="./js/tic-tac-toe.js" defer></script>
 </head>
 <body>
     <div class="main">
         <div class="header">
-            <!-- Enter player's name: -->
+            <!-- Game Setup Dialog -->
             <dialog id="name">
                 <h2>TIC-TAC-TOE</h2>
-                <p>Enter player's name to begin</p>
+                <p>Pilih mode permainan untuk mulai</p>
 
-                <form>
-                    <div class="name-p1">
-                        <label for="player1">Player 1 (X)</label>
-                        <input type="text" id="player1" placeholder="Ex: Jim" required>
+                <form id="setup-form">
+                    <div class="mode-switch" role="radiogroup" aria-label="Game Mode">
+                        <label class="mode-option">
+                            <input type="radio" name="game-mode" value="ai" checked>
+                            <span>vs Q-Learning AI</span>
+                        </label>
+                        <label class="mode-option">
+                            <input type="radio" name="game-mode" value="pvp">
+                            <span>2 Players</span>
+                        </label>
                     </div>
-                    <div class="name-p2">
-                        <label for="player2">Player 2 (O)</label>
-                        <input type="text" id="player2" placeholder="Ex: Pam" required>
+
+                    <div class="setup-section ai-setup">
+                        <div class="name-p1">
+                            <label for="human-name">Your Name</label>
+                            <input type="text" id="human-name" placeholder="Ex: Damen" autocomplete="off">
+                        </div>
+                        <div class="ai-stage-picker">
+                            <label>AI Training Stage</label>
+                            <div class="side-options" role="radiogroup" aria-label="AI Training Stage">
+                                <label class="side-option stage-untrained">
+                                    <input type="radio" name="ai-stage" value="untrained">
+                                    <span>Before Training (Random • 0 ep)</span>
+                                </label>
+                                <label class="side-option stage-trained">
+                                    <input type="radio" name="ai-stage" value="trained" checked>
+                                    <span>After Training (Q-Learning • 200k ep)</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="side-picker">
+                            <label>Choose Your Marker</label>
+                            <div class="side-options" role="radiogroup" aria-label="Player Marker">
+                                <label class="side-option p1-opt">
+                                    <input type="radio" name="human-marker" value="X" checked>
+                                    <span>Play as X (First)</span>
+                                </label>
+                                <label class="side-option p2-opt">
+                                    <input type="radio" name="human-marker" value="O">
+                                    <span>Play as O (Second)</span>
+                                </label>
+                            </div>
+                        </div>
+                        <p class="ai-status-note" id="ai-load-status">Loading Q-Table...</p>
                     </div>
+
+                    <div class="setup-section pvp-setup is-hidden">
+                        <div class="name-p1">
+                            <label for="player1">Player 1 (X)</label>
+                            <input type="text" id="player1" placeholder="Ex: Jim" autocomplete="off">
+                        </div>
+                        <div class="name-p2">
+                            <label for="player2">Player 2 (O)</label>
+                            <input type="text" id="player2" placeholder="Ex: Pam" autocomplete="off">
+                        </div>
+                    </div>
+
                     <button type="submit">Start Game</button>
                 </form>
             </dialog>
 
             <dialog id="game-end-msg">
                 <h2></h2>
-
-                <button type="button" class="new-round">New Round</button>
+                <p class="end-subtext"></p>
+                <div class="dialog-actions">
+                    <button type="button" class="new-round">New Round</button>
+                    <button type="button" class="change-mode-btn">Change Mode</button>
+                </div>
             </dialog>
 
             <h1>Tic-Tac-Toe</h1>
-            <p class="subtitle">Line up 3 markers to win!</p>
+            <p class="subtitle" id="header-subtitle">Q-Learning AI Edition • Self-Play Trained</p>
         </div>
+
         <div class="players">
-            <div class="player-card p1">
-                <h3>Player 1</h3>
+            <div class="player-card p1" id="card-p1">
+                <div class="card-top">
+                    <h3>Player 1</h3>
+                    <span class="role-badge" id="p1-role">Human</span>
+                </div>
                 <div class="player-meta">
                     <p><span class="label">Name:</span> <span class="p1-name value">-</span></p>
                     <p><span class="label">Marker:</span> <span class="value">X</span></p>
+                    <p><span class="label">Wins:</span> <span class="p1-score value">0</span></p>
                 </div>
             </div>
-            <div class="player-card p2">
-                <h3>Player 2</h3>
+            <div class="player-card p2" id="card-p2">
+                <div class="card-top">
+                    <h3>Player 2</h3>
+                    <span class="role-badge" id="p2-role">AI</span>
+                </div>
                 <div class="player-meta">
                     <p><span class="label">Name:</span> <span class="p2-name value">-</span></p>
                     <p><span class="label">Marker:</span> <span class="value">O</span></p>
+                    <p><span class="label">Wins:</span> <span class="p2-score value">0</span></p>
                 </div>
             </div>
         </div>
+
+        <div class="status-bar">
+            <span class="turn-status" id="turn-status">Ready to play</span>
+            <span class="tie-counter">Ties: <strong id="tie-score">0</strong></span>
+        </div>
+
         <div class="game-actions">
             <button type="button" class="action-btn clear-btn">Clear Board</button>
+            <button type="button" class="action-btn q-toggle-btn" id="q-toggle-btn" aria-pressed="false">Show Q</button>
             <button type="button" class="action-btn new-game-btn">New Game</button>
         </div>
+
         <div class="board-wrap">
-            <div class="board">
+            <div class="board" aria-label="Tic-Tac-Toe Board"></div>
+        </div>
+
+        <div class="ai-insight" id="ai-insight">
+            <div class="insight-row">
+                <span class="insight-label">Q-Learning Log</span>
+                <span class="insight-meta" id="ai-meta-badge">Q-Table</span>
             </div>
+            <p class="insight-text" id="ai-decision-log">Menunggu permainan dimulai...</p>
         </div>
     </div>
 </body>

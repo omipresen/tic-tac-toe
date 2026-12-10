@@ -1,0 +1,799 @@
+{
+  "metadata": {
+    "algorithm": "Tabular Q-Learning (Self-Play)",
+    "created_at_utc": "2026-12-10T04:59:33.511845+00:00",
+    "preset": "balanced",
+    "reward_config": {
+      "win": 10.0,
+      "loss": -10.0,
+      "tie": 2.0,
+      "step": -0.1
+    },
+    "hyperparameters": {
+      "episodes": 200000,
+      "alpha_start": 0.3,
+      "alpha_min": 0.05,
+      "gamma": 0.9,
+      "epsilon_start": 1.0,
+      "epsilon_min": 0.05,
+      "asymmetric_prob": 0.5,
+      "seed": 42
+    },
+    "state_encoding": {
+      "format": "9-char row-major string (idx = row * 3 + col)",
+      "symbols": {
+        "empty": "_",
+        "player1": "X",
+        "player2": "O"
+      },
+      "action_range": "0..8"
+    },
+    "training_seconds": 9.47,
+    "states_learned": {
+      "X": 2423,
+      "O": 2097,
+      "total_reachable_X": 2423,
+      "total_reachable_O": 2097
+    },
+    "final_evaluation": {
+      "X": {
+        "vs_random": {
+          "games": 1000,
+          "wins": 988,
+          "draws": 12,
+          "losses": 0,
+          "win_rate": 98.8,
+          "draw_rate": 1.2,
+          "loss_rate": 0.0
+        },
+        "vs_heuristic": {
+          "games": 500,
+          "wins": 455,
+          "draws": 45,
+          "losses": 0,
+          "win_rate": 91.0,
+          "draw_rate": 9.0,
+          "loss_rate": 0.0
+        },
+        "vs_minimax": {
+          "games": 200,
+          "wins": 0,
+          "draws": 200,
+          "losses": 0,
+          "win_rate": 0.0,
+          "draw_rate": 100.0,
+          "loss_rate": 0.0
+        }
+      },
+      "O": {
+        "vs_random": {
+          "games": 1000,
+          "wins": 917,
+          "draws": 83,
+          "losses": 0,
+          "win_rate": 91.7,
+          "draw_rate": 8.3,
+          "loss_rate": 0.0
+        },
+        "vs_heuristic": {
+          "games": 500,
+          "wins": 31,
+          "draws": 469,
+          "losses": 0,
+          "win_rate": 6.2,
+          "draw_rate": 93.8,
+          "loss_rate": 0.0
+        },
+        "vs_minimax": {
+          "games": 200,
+          "wins": 0,
+          "draws": 200,
+          "losses": 0,
+          "win_rate": 0.0,
+          "draw_rate": 100.0,
+          "loss_rate": 0.0
+        }
+      }
+    },
+    "exhaustive_check": {
+      "X": {
+        "wins": 89,
+        "draws": 4,
+        "losses": 0
+      },
+      "O": {
+        "wins": 400,
+        "draws": 79,
+        "losses": 0
+      }
+    }
+  },
+  "self_play_summary": {
+    "X": 84883,
+    "O": 52994,
+    "tie": 62123
+  },
+  "checkpoints": [
+    {
+      "episode": 10,
+      "epsilon": 0.9999,
+      "alpha": 0.3,
+      "states_learned": {
+        "X": 29,
+        "O": 27,
+        "coverage_x_pct": 1.2,
+        "coverage_o_pct": 1.29
+      },
+      "evaluation": {
+        "X": {
+          "vs_random": {
+            "games": 400,
+            "wins": 233,
+            "draws": 47,
+            "losses": 120,
+            "win_rate": 58.25,
+            "draw_rate": 11.75,
+            "loss_rate": 30.0
+          },
+          "vs_heuristic": {
+            "games": 200,
+            "wins": 10,
+            "draws": 58,
+            "losses": 132,
+            "win_rate": 5.0,
+            "draw_rate": 29.0,
+            "loss_rate": 66.0
+          },
+          "vs_minimax": {
+            "games": 100,
+            "wins": 0,
+            "draws": 28,
+            "losses": 72,
+            "win_rate": 0.0,
+            "draw_rate": 28.0,
+            "loss_rate": 72.0
+          }
+        },
+        "O": {
+          "vs_random": {
+            "games": 400,
+            "wins": 112,
+            "draws": 55,
+            "losses": 233,
+            "win_rate": 28.0,
+            "draw_rate": 13.75,
+            "loss_rate": 58.25
+          },
+          "vs_heuristic": {
+            "games": 200,
+            "wins": 3,
+            "draws": 21,
+            "losses": 176,
+            "win_rate": 1.5,
+            "draw_rate": 10.5,
+            "loss_rate": 88.0
+          },
+          "vs_minimax": {
+            "games": 100,
+            "wins": 0,
+            "draws": 3,
+            "losses": 97,
+            "win_rate": 0.0,
+            "draw_rate": 3.0,
+            "loss_rate": 97.0
+          }
+        }
+      }
+    },
+    {
+      "episode": 100,
+      "epsilon": 0.9994,
+      "alpha": 0.2999,
+      "states_learned": {
+        "X": 264,
+        "O": 227,
+        "coverage_x_pct": 10.9,
+        "coverage_o_pct": 10.82
+      },
+      "evaluation": {
+        "X": {
+          "vs_random": {
+            "games": 400,
+            "wins": 202,
+            "draws": 47,
+            "losses": 151,
+            "win_rate": 50.5,
+            "draw_rate": 11.75,
+            "loss_rate": 37.75
+          },
+          "vs_heuristic": {
+            "games": 200,
+            "wins": 7,
+            "draws": 41,
+            "losses": 152,
+            "win_rate": 3.5,
+            "draw_rate": 20.5,
+            "loss_rate": 76.0
+          },
+          "vs_minimax": {
+            "games": 100,
+            "wins": 0,
+            "draws": 30,
+            "losses": 70,
+            "win_rate": 0.0,
+            "draw_rate": 30.0,
+            "loss_rate": 70.0
+          }
+        },
+        "O": {
+          "vs_random": {
+            "games": 400,
+            "wins": 112,
+            "draws": 59,
+            "losses": 229,
+            "win_rate": 28.0,
+            "draw_rate": 14.75,
+            "loss_rate": 57.25
+          },
+          "vs_heuristic": {
+            "games": 200,
+            "wins": 3,
+            "draws": 16,
+            "losses": 181,
+            "win_rate": 1.5,
+            "draw_rate": 8.0,
+            "loss_rate": 90.5
+          },
+          "vs_minimax": {
+            "games": 100,
+            "wins": 0,
+            "draws": 3,
+            "losses": 97,
+            "win_rate": 0.0,
+            "draw_rate": 3.0,
+            "loss_rate": 97.0
+          }
+        }
+      }
+    },
+    {
+      "episode": 1000,
+      "epsilon": 0.9944,
+      "alpha": 0.2988,
+      "states_learned": {
+        "X": 1407,
+        "O": 1232,
+        "coverage_x_pct": 58.07,
+        "coverage_o_pct": 58.75
+      },
+      "evaluation": {
+        "X": {
+          "vs_random": {
+            "games": 400,
+            "wins": 329,
+            "draws": 20,
+            "losses": 51,
+            "win_rate": 82.25,
+            "draw_rate": 5.0,
+            "loss_rate": 12.75
+          },
+          "vs_heuristic": {
+            "games": 200,
+            "wins": 20,
+            "draws": 25,
+            "losses": 155,
+            "win_rate": 10.0,
+            "draw_rate": 12.5,
+            "loss_rate": 77.5
+          },
+          "vs_minimax": {
+            "games": 100,
+            "wins": 0,
+            "draws": 21,
+            "losses": 79,
+            "win_rate": 0.0,
+            "draw_rate": 21.0,
+            "loss_rate": 79.0
+          }
+        },
+        "O": {
+          "vs_random": {
+            "games": 400,
+            "wins": 146,
+            "draws": 68,
+            "losses": 186,
+            "win_rate": 36.5,
+            "draw_rate": 17.0,
+            "loss_rate": 46.5
+          },
+          "vs_heuristic": {
+            "games": 200,
+            "wins": 6,
+            "draws": 30,
+            "losses": 164,
+            "win_rate": 3.0,
+            "draw_rate": 15.0,
+            "loss_rate": 82.0
+          },
+          "vs_minimax": {
+            "games": 100,
+            "wins": 0,
+            "draws": 5,
+            "losses": 95,
+            "win_rate": 0.0,
+            "draw_rate": 5.0,
+            "loss_rate": 95.0
+          }
+        }
+      }
+    },
+    {
+      "episode": 10000,
+      "epsilon": 0.9441,
+      "alpha": 0.2875,
+      "states_learned": {
+        "X": 2386,
+        "O": 2089,
+        "coverage_x_pct": 98.47,
+        "coverage_o_pct": 99.62
+      },
+      "evaluation": {
+        "X": {
+          "vs_random": {
+            "games": 400,
+            "wins": 394,
+            "draws": 6,
+            "losses": 0,
+            "win_rate": 98.5,
+            "draw_rate": 1.5,
+            "loss_rate": 0.0
+          },
+          "vs_heuristic": {
+            "games": 200,
+            "wins": 52,
+            "draws": 130,
+            "losses": 18,
+            "win_rate": 26.0,
+            "draw_rate": 65.0,
+            "loss_rate": 9.0
+          },
+          "vs_minimax": {
+            "games": 100,
+            "wins": 0,
+            "draws": 100,
+            "losses": 0,
+            "win_rate": 0.0,
+            "draw_rate": 100.0,
+            "loss_rate": 0.0
+          }
+        },
+        "O": {
+          "vs_random": {
+            "games": 400,
+            "wins": 333,
+            "draws": 32,
+            "losses": 35,
+            "win_rate": 83.25,
+            "draw_rate": 8.0,
+            "loss_rate": 8.75
+          },
+          "vs_heuristic": {
+            "games": 200,
+            "wins": 31,
+            "draws": 44,
+            "losses": 125,
+            "win_rate": 15.5,
+            "draw_rate": 22.0,
+            "loss_rate": 62.5
+          },
+          "vs_minimax": {
+            "games": 100,
+            "wins": 0,
+            "draws": 15,
+            "losses": 85,
+            "win_rate": 0.0,
+            "draw_rate": 15.0,
+            "loss_rate": 85.0
+          }
+        }
+      }
+    },
+    {
+      "episode": 50000,
+      "epsilon": 0.7206,
+      "alpha": 0.2375,
+      "states_learned": {
+        "X": 2423,
+        "O": 2097,
+        "coverage_x_pct": 100.0,
+        "coverage_o_pct": 100.0
+      },
+      "evaluation": {
+        "X": {
+          "vs_random": {
+            "games": 400,
+            "wins": 395,
+            "draws": 5,
+            "losses": 0,
+            "win_rate": 98.75,
+            "draw_rate": 1.25,
+            "loss_rate": 0.0
+          },
+          "vs_heuristic": {
+            "games": 200,
+            "wins": 103,
+            "draws": 97,
+            "losses": 0,
+            "win_rate": 51.5,
+            "draw_rate": 48.5,
+            "loss_rate": 0.0
+          },
+          "vs_minimax": {
+            "games": 100,
+            "wins": 0,
+            "draws": 100,
+            "losses": 0,
+            "win_rate": 0.0,
+            "draw_rate": 100.0,
+            "loss_rate": 0.0
+          }
+        },
+        "O": {
+          "vs_random": {
+            "games": 400,
+            "wins": 377,
+            "draws": 20,
+            "losses": 3,
+            "win_rate": 94.25,
+            "draw_rate": 5.0,
+            "loss_rate": 0.75
+          },
+          "vs_heuristic": {
+            "games": 200,
+            "wins": 13,
+            "draws": 168,
+            "losses": 19,
+            "win_rate": 6.5,
+            "draw_rate": 84.0,
+            "loss_rate": 9.5
+          },
+          "vs_minimax": {
+            "games": 100,
+            "wins": 0,
+            "draws": 93,
+            "losses": 7,
+            "win_rate": 0.0,
+            "draw_rate": 93.0,
+            "loss_rate": 7.0
+          }
+        }
+      }
+    },
+    {
+      "episode": 100000,
+      "epsilon": 0.4412,
+      "alpha": 0.175,
+      "states_learned": {
+        "X": 2423,
+        "O": 2097,
+        "coverage_x_pct": 100.0,
+        "coverage_o_pct": 100.0
+      },
+      "evaluation": {
+        "X": {
+          "vs_random": {
+            "games": 400,
+            "wins": 397,
+            "draws": 3,
+            "losses": 0,
+            "win_rate": 99.25,
+            "draw_rate": 0.75,
+            "loss_rate": 0.0
+          },
+          "vs_heuristic": {
+            "games": 200,
+            "wins": 185,
+            "draws": 15,
+            "losses": 0,
+            "win_rate": 92.5,
+            "draw_rate": 7.5,
+            "loss_rate": 0.0
+          },
+          "vs_minimax": {
+            "games": 100,
+            "wins": 0,
+            "draws": 100,
+            "losses": 0,
+            "win_rate": 0.0,
+            "draw_rate": 100.0,
+            "loss_rate": 0.0
+          }
+        },
+        "O": {
+          "vs_random": {
+            "games": 400,
+            "wins": 369,
+            "draws": 31,
+            "losses": 0,
+            "win_rate": 92.25,
+            "draw_rate": 7.75,
+            "loss_rate": 0.0
+          },
+          "vs_heuristic": {
+            "games": 200,
+            "wins": 17,
+            "draws": 183,
+            "losses": 0,
+            "win_rate": 8.5,
+            "draw_rate": 91.5,
+            "loss_rate": 0.0
+          },
+          "vs_minimax": {
+            "games": 100,
+            "wins": 0,
+            "draws": 100,
+            "losses": 0,
+            "win_rate": 0.0,
+            "draw_rate": 100.0,
+            "loss_rate": 0.0
+          }
+        }
+      }
+    },
+    {
+      "episode": 200000,
+      "epsilon": 0.05,
+      "alpha": 0.05,
+      "states_learned": {
+        "X": 2423,
+        "O": 2097,
+        "coverage_x_pct": 100.0,
+        "coverage_o_pct": 100.0
+      },
+      "evaluation": {
+        "X": {
+          "vs_random": {
+            "games": 400,
+            "wins": 394,
+            "draws": 6,
+            "losses": 0,
+            "win_rate": 98.5,
+            "draw_rate": 1.5,
+            "loss_rate": 0.0
+          },
+          "vs_heuristic": {
+            "games": 200,
+            "wins": 184,
+            "draws": 16,
+            "losses": 0,
+            "win_rate": 92.0,
+            "draw_rate": 8.0,
+            "loss_rate": 0.0
+          },
+          "vs_minimax": {
+            "games": 100,
+            "wins": 0,
+            "draws": 100,
+            "losses": 0,
+            "win_rate": 0.0,
+            "draw_rate": 100.0,
+            "loss_rate": 0.0
+          }
+        },
+        "O": {
+          "vs_random": {
+            "games": 400,
+            "wins": 367,
+            "draws": 33,
+            "losses": 0,
+            "win_rate": 91.75,
+            "draw_rate": 8.25,
+            "loss_rate": 0.0
+          },
+          "vs_heuristic": {
+            "games": 200,
+            "wins": 13,
+            "draws": 187,
+            "losses": 0,
+            "win_rate": 6.5,
+            "draw_rate": 93.5,
+            "loss_rate": 0.0
+          },
+          "vs_minimax": {
+            "games": 100,
+            "wins": 0,
+            "draws": 100,
+            "losses": 0,
+            "win_rate": 0.0,
+            "draw_rate": 100.0,
+            "loss_rate": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "final_evaluation": {
+    "X": {
+      "vs_random": {
+        "games": 1000,
+        "wins": 988,
+        "draws": 12,
+        "losses": 0,
+        "win_rate": 98.8,
+        "draw_rate": 1.2,
+        "loss_rate": 0.0
+      },
+      "vs_heuristic": {
+        "games": 500,
+        "wins": 455,
+        "draws": 45,
+        "losses": 0,
+        "win_rate": 91.0,
+        "draw_rate": 9.0,
+        "loss_rate": 0.0
+      },
+      "vs_minimax": {
+        "games": 200,
+        "wins": 0,
+        "draws": 200,
+        "losses": 0,
+        "win_rate": 0.0,
+        "draw_rate": 100.0,
+        "loss_rate": 0.0
+      }
+    },
+    "O": {
+      "vs_random": {
+        "games": 1000,
+        "wins": 917,
+        "draws": 83,
+        "losses": 0,
+        "win_rate": 91.7,
+        "draw_rate": 8.3,
+        "loss_rate": 0.0
+      },
+      "vs_heuristic": {
+        "games": 500,
+        "wins": 31,
+        "draws": 469,
+        "losses": 0,
+        "win_rate": 6.2,
+        "draw_rate": 93.8,
+        "loss_rate": 0.0
+      },
+      "vs_minimax": {
+        "games": 200,
+        "wins": 0,
+        "draws": 200,
+        "losses": 0,
+        "win_rate": 0.0,
+        "draw_rate": 100.0,
+        "loss_rate": 0.0
+      }
+    }
+  },
+  "exhaustive_check": {
+    "X": {
+      "wins": 89,
+      "draws": 4,
+      "losses": 0
+    },
+    "O": {
+      "wins": 400,
+      "draws": 79,
+      "losses": 0
+    }
+  },
+  "key_scenarios": [
+    {
+      "name": "Papan kosong (langkah pertama X)",
+      "marker": "X",
+      "state": "_________",
+      "best_action": 2,
+      "best_q": 3.2972,
+      "top_3": [
+        [
+          2,
+          3.2972
+        ],
+        [
+          6,
+          1.8565
+        ],
+        [
+          3,
+          1.849
+        ]
+      ],
+      "expected_note": "Sudut (0,2,6,8) atau tengah (4) optimal untuk X"
+    },
+    {
+      "name": "X punya peluang langsung menang di kotak 2 (baris atas: X X _)",
+      "marker": "X",
+      "state": "XX_OO____",
+      "best_action": 2,
+      "best_q": 10.0,
+      "top_3": [
+        [
+          2,
+          10.0
+        ],
+        [
+          5,
+          3.8972
+        ],
+        [
+          7,
+          1.7781
+        ]
+      ],
+      "expected_note": "Kotak 2 harus punya Q-value tertinggi (~ +10)"
+    },
+    {
+      "name": "O wajib blok X di kotak 2 (baris atas: X X _)",
+      "marker": "O",
+      "state": "XX__O____",
+      "best_action": 2,
+      "best_q": 5.6146,
+      "top_3": [
+        [
+          2,
+          5.6146
+        ],
+        [
+          7,
+          -7.6913
+        ],
+        [
+          6,
+          -8.0488
+        ]
+      ],
+      "expected_note": "Kotak 2 harus punya Q-value tertinggi untuk mencegah kalah (-10)"
+    },
+    {
+      "name": "O merespons pembukaan sudut X di kotak 0",
+      "marker": "O",
+      "state": "X________",
+      "best_action": 4,
+      "best_q": 4.3329,
+      "top_3": [
+        [
+          4,
+          4.3329
+        ],
+        [
+          1,
+          -4.8307
+        ],
+        [
+          2,
+          -5.549
+        ]
+      ],
+      "expected_note": "Secara teori game, hanya tengah (kotak 4) yang menjamin O tidak kalah"
+    },
+    {
+      "name": "O wajib blok diagonal X di kotak 8 (X di 0 & 4)",
+      "marker": "O",
+      "state": "X_O_X____",
+      "best_action": 8,
+      "best_q": 4.4176,
+      "top_3": [
+        [
+          8,
+          4.4176
+        ],
+        [
+          5,
+          -8.6148
+        ],
+        [
+          7,
+          -9.571
+        ]
+      ],
+      "expected_note": "Kotak 8 harus dipilih untuk memblok diagonal X"
+    }
+  ]
+}

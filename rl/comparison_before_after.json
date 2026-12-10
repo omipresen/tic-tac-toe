@@ -1,0 +1,363 @@
+{
+  "trained_metadata": {
+    "algorithm": "Tabular Q-Learning (Self-Play)",
+    "created_at_utc": "2026-12-10T04:59:33.511845+00:00",
+    "preset": "balanced",
+    "reward_config": {
+      "win": 10.0,
+      "loss": -10.0,
+      "tie": 2.0,
+      "step": -0.1
+    },
+    "hyperparameters": {
+      "episodes": 200000,
+      "alpha_start": 0.3,
+      "alpha_min": 0.05,
+      "gamma": 0.9,
+      "epsilon_start": 1.0,
+      "epsilon_min": 0.05,
+      "asymmetric_prob": 0.5,
+      "seed": 42
+    },
+    "state_encoding": {
+      "format": "9-char row-major string (idx = row * 3 + col)",
+      "symbols": {
+        "empty": "_",
+        "player1": "X",
+        "player2": "O"
+      },
+      "action_range": "0..8"
+    },
+    "training_seconds": 9.47,
+    "states_learned": {
+      "X": 2423,
+      "O": 2097,
+      "total_reachable_X": 2423,
+      "total_reachable_O": 2097
+    },
+    "final_evaluation": {
+      "X": {
+        "vs_random": {
+          "games": 1000,
+          "wins": 988,
+          "draws": 12,
+          "losses": 0,
+          "win_rate": 98.8,
+          "draw_rate": 1.2,
+          "loss_rate": 0.0
+        },
+        "vs_heuristic": {
+          "games": 500,
+          "wins": 455,
+          "draws": 45,
+          "losses": 0,
+          "win_rate": 91.0,
+          "draw_rate": 9.0,
+          "loss_rate": 0.0
+        },
+        "vs_minimax": {
+          "games": 200,
+          "wins": 0,
+          "draws": 200,
+          "losses": 0,
+          "win_rate": 0.0,
+          "draw_rate": 100.0,
+          "loss_rate": 0.0
+        }
+      },
+      "O": {
+        "vs_random": {
+          "games": 1000,
+          "wins": 917,
+          "draws": 83,
+          "losses": 0,
+          "win_rate": 91.7,
+          "draw_rate": 8.3,
+          "loss_rate": 0.0
+        },
+        "vs_heuristic": {
+          "games": 500,
+          "wins": 31,
+          "draws": 469,
+          "losses": 0,
+          "win_rate": 6.2,
+          "draw_rate": 93.8,
+          "loss_rate": 0.0
+        },
+        "vs_minimax": {
+          "games": 200,
+          "wins": 0,
+          "draws": 200,
+          "losses": 0,
+          "win_rate": 0.0,
+          "draw_rate": 100.0,
+          "loss_rate": 0.0
+        }
+      }
+    },
+    "exhaustive_check": {
+      "X": {
+        "wins": 89,
+        "draws": 4,
+        "losses": 0
+      },
+      "O": {
+        "wins": 400,
+        "draws": 79,
+        "losses": 0
+      }
+    }
+  },
+  "before_training": {
+    "X": {
+      "vs_random": {
+        "games": 1000,
+        "wins": 637,
+        "draws": 114,
+        "losses": 249,
+        "win_rate": 63.7,
+        "draw_rate": 11.4,
+        "loss_rate": 24.9
+      },
+      "vs_heuristic": {
+        "games": 500,
+        "wins": 27,
+        "draws": 130,
+        "losses": 343,
+        "win_rate": 5.4,
+        "draw_rate": 26.0,
+        "loss_rate": 68.6
+      },
+      "vs_minimax": {
+        "games": 200,
+        "wins": 0,
+        "draws": 44,
+        "losses": 156,
+        "win_rate": 0.0,
+        "draw_rate": 22.0,
+        "loss_rate": 78.0
+      }
+    },
+    "O": {
+      "vs_random": {
+        "games": 1000,
+        "wins": 278,
+        "draws": 135,
+        "losses": 587,
+        "win_rate": 27.8,
+        "draw_rate": 13.5,
+        "loss_rate": 58.7
+      },
+      "vs_heuristic": {
+        "games": 500,
+        "wins": 7,
+        "draws": 50,
+        "losses": 443,
+        "win_rate": 1.4,
+        "draw_rate": 10.0,
+        "loss_rate": 88.6
+      },
+      "vs_minimax": {
+        "games": 200,
+        "wins": 0,
+        "draws": 7,
+        "losses": 193,
+        "win_rate": 0.0,
+        "draw_rate": 3.5,
+        "loss_rate": 96.5
+      }
+    }
+  },
+  "after_training": {
+    "X": {
+      "vs_random": {
+        "games": 1000,
+        "wins": 986,
+        "draws": 14,
+        "losses": 0,
+        "win_rate": 98.6,
+        "draw_rate": 1.4,
+        "loss_rate": 0.0
+      },
+      "vs_heuristic": {
+        "games": 500,
+        "wins": 453,
+        "draws": 47,
+        "losses": 0,
+        "win_rate": 90.6,
+        "draw_rate": 9.4,
+        "loss_rate": 0.0
+      },
+      "vs_minimax": {
+        "games": 200,
+        "wins": 0,
+        "draws": 200,
+        "losses": 0,
+        "win_rate": 0.0,
+        "draw_rate": 100.0,
+        "loss_rate": 0.0
+      }
+    },
+    "O": {
+      "vs_random": {
+        "games": 1000,
+        "wins": 920,
+        "draws": 80,
+        "losses": 0,
+        "win_rate": 92.0,
+        "draw_rate": 8.0,
+        "loss_rate": 0.0
+      },
+      "vs_heuristic": {
+        "games": 500,
+        "wins": 37,
+        "draws": 463,
+        "losses": 0,
+        "win_rate": 7.4,
+        "draw_rate": 92.6,
+        "loss_rate": 0.0
+      },
+      "vs_minimax": {
+        "games": 200,
+        "wins": 0,
+        "draws": 200,
+        "losses": 0,
+        "win_rate": 0.0,
+        "draw_rate": 100.0,
+        "loss_rate": 0.0
+      }
+    }
+  },
+  "head_to_head": {
+    "trained_x_vs_untrained_o": {
+      "games": 1000,
+      "x_wins": 988,
+      "o_wins": 0,
+      "draws": 12,
+      "x_win_rate": 98.8,
+      "o_win_rate": 0.0,
+      "draw_rate": 1.2
+    },
+    "untrained_x_vs_trained_o": {
+      "games": 1000,
+      "x_wins": 0,
+      "o_wins": 924,
+      "draws": 76,
+      "x_win_rate": 0.0,
+      "o_win_rate": 92.4,
+      "draw_rate": 7.6
+    }
+  },
+  "key_scenarios_after": [
+    {
+      "name": "Papan kosong (langkah pertama X)",
+      "marker": "X",
+      "state": "_________",
+      "best_action": 2,
+      "best_q": 3.2972,
+      "top_3": [
+        [
+          2,
+          3.2972
+        ],
+        [
+          6,
+          1.8565
+        ],
+        [
+          3,
+          1.849
+        ]
+      ],
+      "expected_note": "Sudut (0,2,6,8) atau tengah (4) optimal untuk X"
+    },
+    {
+      "name": "X punya peluang langsung menang di kotak 2 (baris atas: X X _)",
+      "marker": "X",
+      "state": "XX_OO____",
+      "best_action": 2,
+      "best_q": 10.0,
+      "top_3": [
+        [
+          2,
+          10.0
+        ],
+        [
+          5,
+          3.8972
+        ],
+        [
+          7,
+          1.7781
+        ]
+      ],
+      "expected_note": "Kotak 2 harus punya Q-value tertinggi (~ +10)"
+    },
+    {
+      "name": "O wajib blok X di kotak 2 (baris atas: X X _)",
+      "marker": "O",
+      "state": "XX__O____",
+      "best_action": 2,
+      "best_q": 5.6146,
+      "top_3": [
+        [
+          2,
+          5.6146
+        ],
+        [
+          7,
+          -7.6913
+        ],
+        [
+          6,
+          -8.0488
+        ]
+      ],
+      "expected_note": "Kotak 2 harus punya Q-value tertinggi untuk mencegah kalah (-10)"
+    },
+    {
+      "name": "O merespons pembukaan sudut X di kotak 0",
+      "marker": "O",
+      "state": "X________",
+      "best_action": 4,
+      "best_q": 4.3329,
+      "top_3": [
+        [
+          4,
+          4.3329
+        ],
+        [
+          1,
+          -4.8307
+        ],
+        [
+          2,
+          -5.549
+        ]
+      ],
+      "expected_note": "Secara teori game, hanya tengah (kotak 4) yang menjamin O tidak kalah"
+    },
+    {
+      "name": "O wajib blok diagonal X di kotak 8 (X di 0 & 4)",
+      "marker": "O",
+      "state": "X_O_X____",
+      "best_action": 8,
+      "best_q": 4.4176,
+      "top_3": [
+        [
+          8,
+          4.4176
+        ],
+        [
+          5,
+          -8.6148
+        ],
+        [
+          7,
+          -9.571
+        ]
+      ],
+      "expected_note": "Kotak 8 harus dipilih untuk memblok diagonal X"
+    }
+  ]
+}
